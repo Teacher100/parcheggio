@@ -1,0 +1,46 @@
+class Parcheggio {
+    - CAPIENZA_MAX : int
+    - listaVeicoli : ArrayList<Veicolo>
+    + Parcheggio(capienza : int)
+    + insertVeicolo(v : Veicolo) : void
+    + outVeicolo(targa : String) : double
+}
+
+' Associazione: Il parcheggio contiene zero o più veicoli
+Parcheggio "1" --> "*" Veicolo : gestisce
+
+
+class Veicolo {
+    - targa : String 
+    - marca: String 
+    - minuti: int     
+    + Veicolo(targa : String, marca : String, minuti : int)
+    + getTarga() : String
+    + getmarca() : String
+    + getminuti : int
+    + setTarga(targa : String) : void
+    + setMinuti(minuti : int) : void
+    + setPosti(posti : int) : void
+}
+
+class Automobile {
+    - posti: int
+    - lunghezza: double
+    + Automobile(targa : String, marca : String, minuti : int, posti : int, lunghezza : double)
+    + getnumeroPosti() : int
+    + getlunghezza() : double
+    + setnumeroPosti() : void
+    + setlunghezza() : void
+}
+
+class Motociclo {
+    - haSidecar: boolean
+    - tipo: String
+    + Motociclo(targa : String, marca : String, minuti : int, haSidecar : boolean, tipo : String)
+    + gethaSidecar() : boolean
+    + gettipo() : String
+    + sethaSidecar() : void
+    + settipo() : void
+}
+Veicolo <|-- Automobile
+Veicolo <|-- Motociclo
